@@ -1,145 +1,184 @@
-const usertab = document.querySelector("[data-userWeather]");
-const searchtab = document.querySelector("[data-searchWeather]");
-const userContainer = document.querySelector(".weather-container");
-const grantAccess = document.querySelector(".grant-location-container");
-const grantAccessBtn = document.querySelector("[data-grantaccess]")
-const searchform = document.querySelector("[data-searchform]");
-const lodingContainer = document.querySelector(".loding-container");
-const userInfo = document.querySelector(".user-info-container");
 
-const cityName = document.querySelector("[data-cityName]");
-const countryIcon = document.querySelector("[data-countryIcon]");
-const weatherDesc = document.querySelector("[data-weatherDesc]");
-const weatherIcon = document.querySelector("[data-weatherIcon]");
-const tempra = document.querySelector("[data-tem]");
-const windSpeed = document.querySelector("[data-windSpeed]");
-const humidity = document.querySelector("[data-humidity]");
-const cloud = document.querySelector("[data-cloud]");
-
-const searchInput = document.querySelector("[data-searchInput]")
-
-
-let currentTab = usertab ;
 const API_KEY = "5e20fec7a29832e609260d61759248d4";
-currentTab.classList.add("current-teb");
-getfromSessionStorage();
 
-function switchTab(clickedtab){
-    if(clickedtab != currentTab){
-        currentTab.classList.remove("current-teb");
-        currentTab = clickedtab;
-        currentTab.classList.add("current-teb");
+const userTab = document.querySelector("[data-userWeather]");
+const searchTab = document.querySelector("[data-searchWeather]");
+const searchForm = document.querySelector("[data-searchForm]");
+const userInfoContainer = document.querySelector(".userInfoContainer");
+const grantAccessContainer = document.querySelector(
+    ".grantLocationContainer"
+);
+const loadingContainer = document.querySelector('.loadingContainer');
 
-        if (!searchform.classList.contains("active")) {
-            userInfo.classList.remove("active");
-            grantAccess.classList.remove("active");
-            searchform.classList.add("active");
+const notFound = document.querySelector('.errorContainer');
+const errorBtn = document.querySelector('[data-errorButton]');
+const errorText = document.querySelector('[data-errorText]');
+const errorImage = document.querySelector('[data-errorImg]');
+
+let currentTab = userTab;
+currentTab.classList.add("currentTab");
+getFromSessionStorage();
+// console.log(userTab);
+// console.log(searchTab);
+
+function switchTab(newTab) {
+    notFound.classList.remove("active");
+    // check if newTab is already selected or not 
+    if (currentTab != newTab) {
+        currentTab.classList.remove("currentTab");
+        currentTab = newTab;
+        currentTab.classList.add("currentTab");
+
+        // Check which TAb is Selected - search / your
+
+        // If Search Form not contains active class then add  [Search Weather]
+        if (!searchForm.classList.contains("active")) {
+            searchForm.classList.add("active");
+            userInfoContainer.classList.remove("active");
+            grantAccessContainer.classList.remove("active");
         }
-        else{
-            searchform.classList.remove("active");
-            userInfo.classList.remove("active");
-            getfromSessionStorage();
+        // Your Weather
+        else {
+            searchForm.classList.remove("active");
+            userInfoContainer.classList.remove("active");
+            getFromSessionStorage();
         }
     }
 }
 
-async function fetchUserWeather(coordinates){
-    const {lat, lon} = coordinates;
-    grantAccess.classList.remove("active");
-    lodingContainer.classList.add("active");
+userTab.addEventListener('click', () => {
+    switchTab(userTab);
+});
+
+searchTab.addEventListener('click', () => {
+    switchTab(searchTab);
+});
+
+
+function getFromSessionStorage() {
+    const localCoordinates = sessionStorage.getItem("userCoordinates");
+    // console.log(localCoordinates);
+
+    // Local Coordinates Not present - Grant Access Container
+    if (!localCoordinates) {
+        grantAccessContainer.classList.add('active');
+    }
+    else {
+        const coordinates = JSON.parse(localCoordinates);
+        fetchWeatherInfo(coordinates);
+    }
+}
+
+async function fetchWeatherInfo(coordinates) {
+    const { lat, lon } = coordinates;
+    // Remove Active Class from the Grant access Container
+    grantAccessContainer.classList.remove('active');
+
+    // loading 
+    loadingContainer.classList.add('active');
+
+    // try - catch Block
     try {
-        const response  =await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}`);
+        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric`);
+
         const data = await response.json();
-
-        lodingContainer.classList.remove("active");
-        userInfo.classList.add("active");
-
+        if (!data.sys) {
+            throw data;
+        }
+        loadingContainer.classList.remove('active');
+        userInfoContainer.classList.add('active');
         renderWeatherInfo(data);
-
-    } catch (error) {
-        lodingContainer.classList.remove("active");
-        // add 404 error   
+    }
+    catch (err) {
+        loadingContainer.classList.remove('active');
+        notFound.classList.add('active');
+        errorImage.style.display = 'none';
+        errorText.innerText = `Error: ${err?.message}`;
+        errorBtn.style.display = 'block';
+        errorBtn.addEventListener("click", fetchWeatherInfo);
     }
 }
 
-function renderWeatherInfo(weatherInfo){
+// Render Weather On UI
+function renderWeatherInfo(weatherInfo) {
+    const cityName = document.querySelector('[data-cityName]');
+    const countryFlag = document.querySelector('[data-countryFlag]');
+    const description = document.querySelector('[data-weatherDesc]');
+    const weatherIcon = document.querySelector('[data-weatherIcon]');
+    const temp = document.querySelector('[data-temp]');
+    const windspeed = document.querySelector('[data-windspeed]');
+    const humidity = document.querySelector('[data-humidity]');
+    const clouds = document.querySelector('[data-clouds]');
 
     cityName.innerText = weatherInfo?.name;
-    countryIcon.src = `https://flagcdn.com/48x36/${weatherInfo?.sys?.country.toLowerCase()}.png`
-    weatherDesc.innerText = weatherInfo?.weather?.[0]?.description;
-    weatherIcon.src = `https://openweathermap.org/img/wn/${weatherInfo?.weather?.[0]?.icon}.png`
-    const newTempra= `${weatherInfo?.main?.temp} `;
-    tempra.innerText = `${(newTempra - 273.15).toFixed(2)} °C`;
-    windSpeed.innerText = `${weatherInfo?.wind?.speed.toFixed(2)} M/S`;
-    humidity.innerText = `${weatherInfo?.main?.humidity.toFixed(2)} % `;
-    cloud.innerText = `${weatherInfo?.clouds?.all.toFixed(2)} % `;
+    countryFlag.src = `https://flagcdn.com/144x108/${weatherInfo?.sys?.country.toLowerCase()}.png`;
+    description.innerText = weatherInfo?.weather?.[0]?.description;
+    weatherIcon.src = `http://openweathermap.org/img/w/${weatherInfo?.weather?.[0]?.icon}.png`;
+    temp.innerText = `${weatherInfo?.main?.temp.toFixed(2)} °C`;
+    windspeed.innerText = `${weatherInfo?.wind?.speed.toFixed(2)} m/s`;
+    humidity.innerText = `${weatherInfo?.main?.humidity.toFixed(2)} %`;
+    clouds.innerText = `${weatherInfo?.clouds?.all.toFixed(2)} %`;
 }
 
-function getfromSessionStorage(){
-    const localCoordinates  = sessionStorage.getItem("user-coordinates");
-    if(!localCoordinates){
-        grantAccess.classList.add("active");
-    }
-    else{
-        const coordinates = JSON.parse(localCoordinates);
-        fetchUserWeather(coordinates);
-    }
-}
+const grantAccessButton = document.querySelector('[data-grantAccess]');
 
-usertab.addEventListener("click",() =>{
-    switchTab(usertab);
-});
-
-searchtab.addEventListener("click",() =>{
-    switchTab(searchtab);
-});
-
-function getLocation(){
-    if(navigator.geolocation){
+function getLocation() {
+    if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(showPosition);
     }
-    else{   
-        //give Error 
+    else {
+        grantAccessButton.style.display = 'none';
     }
 }
 
-function showPosition(position){
-    const usercoordinates = {
-        lat: position.coords.latitude, 
+function showPosition(position) {
+    const userCoordinates = {
+        lat: position.coords.latitude,
         lon: position.coords.longitude
-    }
-
-    sessionStorage.setItem("user-coordinates",JSON.stringify(usercoordinates));
-    fetchUserWeather(usercoordinates)
-    
+    };
+    sessionStorage.setItem("userCoordinates", JSON.stringify(userCoordinates));
+    fetchWeatherInfo(userCoordinates);
 }
-grantAccessBtn.addEventListener("click",getLocation);
 
-searchform.addEventListener("submit", (e) => {
+grantAccessButton.addEventListener('click', getLocation);
+
+
+// Search for weather
+const searchInput = document.querySelector('[data-searchInput]');
+
+searchForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    let cityName = searchInput.value;
-
-    if (cityName === "") {
-        return
+    if (searchInput.value === "") {
+        return;
     }
-    
-    fetchSearchWeather(cityName)
-    searchInput.value =""
-    
+    // console.log(searchInput.value);
+    fetchSearchWeatherInfo(searchInput.value);
+    searchInput.value = "";
 });
 
-async function fetchSearchWeather(city){
-    lodingContainer.classList.add("active");
-    userInfo.classList.remove("active")
-    grantAccess.classList.remove("active")
 
+async function fetchSearchWeatherInfo(city) {
+    loadingContainer.classList.add("active");
+    userInfoContainer.classList.remove("active");
+    grantAccessContainer.classList.remove("active");
+    notFound.classList.remove("active");
     try {
-        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}`);
-        const data =await response.json();
-        lodingContainer.classList.remove("active");
-        userContainer.classList.add("active");
-        renderWeatherInfo(data);
-    } catch (err) {
+        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}&units=metric`);
 
+        const data = await response.json();
+        if (!data.sys) {
+            throw data;
+        }
+        loadingContainer.classList.remove('active');
+        userInfoContainer.classList.add('active');
+        renderWeatherInfo(data);
+    }
+    catch (err) {
+        loadingContainer.classList.remove('active');
+        userInfoContainer.classList.remove('active');
+        notFound.classList.add('active');
+        errorText.innerText = `${err?.message}`;
+        errorBtn.style.display = "none";
     }
 }
+
