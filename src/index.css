@@ -1,0 +1,42 @@
+:root {
+  --colorDark1: #070a1a; /* deep navy */
+  --colorDark2: #6d28d9; /* purple accent */
+  --colorLight1: #e6e8ff; /* soft lavender */
+  --colorLight2: #ffffff; /* white */
+  --glass: rgba(255, 255, 255, 0.08);
+  --glassBorder: rgba(255, 255, 255, 0.12);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--colorLight2);
+  background-color: var(--colorDark1);
+  background-image: radial-gradient(
+      900px 500px at 20% 0%,
+      rgba(34, 211, 238, 0.22) 0%,
+      rgba(34, 211, 238, 0) 60%
+    ),
+    radial-gradient(
+      900px 500px at 80% 10%,
+      rgba(109, 40, 217, 0.28) 0%,
+      rgba(109, 40, 217, 0) 55%
+    ),
+    linear-gradient(160deg, #070a1a 0%, #0b1a3a 45%, #111827 100%);
+}
+
+#root {
+  min-height: 100%;
+}

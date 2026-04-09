@@ -1,0 +1,253 @@
+.wrapper {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.header {
+  padding: 28px 16px 0;
+}
+
+.title {
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.75px;
+  word-spacing: 2px;
+  font-size: clamp(28px, 4.2vw, 44px);
+}
+
+.tabContainer {
+  width: min(550px, 92%);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px auto 0;
+}
+
+.tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  font-size: 0.9rem;
+  letter-spacing: 1.4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.tab.currentTab {
+  background: rgba(230, 232, 255, 0.22);
+  color: #fff;
+}
+
+.tab:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+.container {
+  padding: 24px 0 56px;
+}
+
+.btn {
+  border: 0;
+  background: var(--colorDark2);
+  color: #fff;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  padding: 10px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease, opacity 120ms ease;
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 2px;
+}
+
+.btn[disabled],
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.65;
+  transform: none;
+}
+
+.iconBtn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+}
+
+.subContainer {
+  width: min(1000px, 92%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.formContainer {
+  width: min(550px, 92%);
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.formContainer input {
+  width: calc(100% - 68px);
+  height: 42px;
+  border-radius: 12px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.95);
+  outline: none;
+}
+
+.formContainer input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.formContainer input:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+.grantLocationContainer,
+.loadingContainer,
+.userInfoContainer,
+.errorContainer {
+  display: none;
+}
+
+.grantLocationContainer.active,
+.loadingContainer.active,
+.userInfoContainer.active,
+.errorContainer.active {
+  display: flex;
+}
+
+.grantLocationContainer p:first-of-type {
+  font-weight: 700;
+  font-size: 1.75rem;
+  text-align: center;
+  margin: 10px 0 0;
+}
+
+.grantLocationContainer p:last-of-type {
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0 0 10px;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+.userInfoContainer .name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.userInfoContainer .name img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.userInfoContainer p {
+  font-size: 1.25rem;
+  font-weight: 300;
+  margin: 0;
+}
+
+.userInfoContainer p[data-temp] {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.userInfoContainer p[data-weatherDesc] {
+  text-transform: capitalize;
+  opacity: 0.95;
+}
+
+.userInfoContainer img[alt="Weather icon"] {
+  width: 74px;
+  height: 74px;
+}
+
+.parameterContainer {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.parameter {
+  width: min(220px, 30%);
+  min-width: 160px;
+  padding: 14px 14px 12px;
+  border-radius: 14px;
+  background: var(--glass);
+  border: 1px solid var(--glassBorder);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.parameter img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.parameter p {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.parameterValue {
+  font-size: 0.95rem;
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+.errorContainer img {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.errorContainer p {
+  text-align: center;
+  max-width: 52ch;
+  opacity: 0.95;
+}
