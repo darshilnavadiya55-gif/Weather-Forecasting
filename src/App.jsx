@@ -39,21 +39,31 @@ export default function App() {
   return (
     <div className="wrapper">
       <header className="header">
-        <h1 className="title">Weather App</h1>
+        <div className="titleArea">
+          <span className="titleIcon" aria-hidden="true">⛅</span>
+          <h1 className="title">
+            SkyCast
+            <span className="titleSub">Weather Forecasting</span>
+          </h1>
+        </div>
         <nav className="tabContainer" aria-label="Weather tabs">
           <button
             type="button"
+            id="tab-user-weather"
             className={`tab ${tab === TABS.USER ? "currentTab" : ""}`}
             onClick={() => setTab(TABS.USER)}
           >
+            <span className="tabIcon" aria-hidden="true">📍</span>
             Your Weather
           </button>
           <button
             type="button"
+            id="tab-search-weather"
             className={`tab ${tab === TABS.SEARCH ? "currentTab" : ""}`}
             onClick={() => setTab(TABS.SEARCH)}
           >
-            Search Weather
+            <span className="tabIcon" aria-hidden="true">🔍</span>
+            Search City
           </button>
         </nav>
       </header>
